@@ -1,0 +1,200 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 4,
+    "identityHash": "2a8adaf76c0671fc4bfd3d6f5e6b26f4",
+    "entities": [
+      {
+        "tableName": "apps",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`package` TEXT NOT NULL, `name` TEXT NOT NULL COLLATE NOCASE, `is_enabled` INTEGER NOT NULL, PRIMARY KEY(`package`))",
+        "fields": [
+          {
+            "fieldPath": "packageName",
+            "columnName": "package",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "label",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isEnabled",
+            "columnName": "is_enabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "package"
+          ]
+        }
+      },
+      {
+        "tableName": "settings",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `app_package` TEXT, `audio_focus` INTEGER, `require_strings` TEXT, `ignore_strings` TEXT, `ignore_empty` INTEGER, `ignore_groups` INTEGER, `ignore_repeat` INTEGER, `speak_screen_off` INTEGER, `speak_screen_on` INTEGER, `speak_headset_off` INTEGER, `speak_headset_on` INTEGER, `speak_silent_on` INTEGER, `speak_in_call` INTEGER, `quiet_start` INTEGER, `quiet_end` INTEGER, `tts_string` TEXT, `tts_text_replace` TEXT, `tts_speak_emojis` INTEGER, `tts_max_length` INTEGER, `tts_stream` INTEGER, `tts_delay` INTEGER, `tts_repeat` REAL, `calendar_ignore_tag` TEXT, FOREIGN KEY(`app_package`) REFERENCES `apps`(`package`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "appPackage",
+            "columnName": "app_package",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "audioFocus",
+            "columnName": "audio_focus",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "requireStrings",
+            "columnName": "require_strings",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ignoreStrings",
+            "columnName": "ignore_strings",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ignoreEmpty",
+            "columnName": "ignore_empty",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ignoreGroups",
+            "columnName": "ignore_groups",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ignoreRepeat",
+            "columnName": "ignore_repeat",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "speakScreenOff",
+            "columnName": "speak_screen_off",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "speakScreenOn",
+            "columnName": "speak_screen_on",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "speakHeadsetOff",
+            "columnName": "speak_headset_off",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "speakHeadsetOn",
+            "columnName": "speak_headset_on",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "speakSilentOn",
+            "columnName": "speak_silent_on",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "speakInCall",
+            "columnName": "speak_in_call",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "quietStart",
+            "columnName": "quiet_start",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "quietEnd",
+            "columnName": "quiet_end",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ttsString",
+            "columnName": "tts_string",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ttsTextReplace",
+            "columnName": "tts_text_replace",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ttsSpeakEmojis",
+            "columnName": "tts_speak_emojis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ttsMaxLength",
+            "columnName": "tts_max_length",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ttsStream",
+            "columnName": "tts_stream",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ttsDelay",
+            "columnName": "tts_delay",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ttsRepeat",
+            "columnName": "tts_repeat",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "calendarIgnoreTag",
+            "columnName": "calendar_ignore_tag",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_settings_app_package",
+            "unique": true,
+            "columnNames": [
+              "app_package"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_settings_app_package` ON `${TABLE_NAME}` (`app_package`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "apps",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "app_package"
+            ],
+            "referencedColumns": [
+              "package"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '2a8adaf76c0671fc4bfd3d6f5e6b26f4')"
+    ]
+  }
+}
