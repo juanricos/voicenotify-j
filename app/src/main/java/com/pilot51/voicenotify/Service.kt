@@ -526,10 +526,6 @@ class Service : NotificationListenerService() {
 		if ((quietStart < quietEnd && quietStart <= calTime && calTime < quietEnd)
 			|| (quietEnd < quietStart && (quietStart <= calTime || calTime < quietEnd))
 		) ignoreReasons.add(IgnoreReason.QUIET)
-		val calTag = settings.calendarIgnoreTag
-		if (!calTag.isNullOrBlank() && CalendarHelper.isTagActiveNow(this, calTag)) {
-			ignoreReasons.add(IgnoreReason.CALENDAR_EVENT)
-		}
 		if ((audioMan.ringerMode == AudioManager.RINGER_MODE_SILENT
 				|| audioMan.ringerMode == AudioManager.RINGER_MODE_VIBRATE)
 			&& !settings.speakSilentOn!!

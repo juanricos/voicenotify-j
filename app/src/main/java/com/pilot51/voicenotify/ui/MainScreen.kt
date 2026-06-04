@@ -65,7 +65,6 @@ import com.pilot51.voicenotify.prefs.DataStoreManager.setPref
 import com.pilot51.voicenotify.prefs.PreferenceHelper.KEY_DISABLE_AUTOSTART_MSG
 import com.pilot51.voicenotify.prefs.db.App
 import com.pilot51.voicenotify.ui.dialog.main.BackupDialog
-import com.pilot51.voicenotify.ui.dialog.main.CalendarEventDialog
 import com.pilot51.voicenotify.ui.dialog.main.SuspendTimerDialog
 import com.pilot51.voicenotify.ui.dialog.main.DeviceStatesDialog
 import com.pilot51.voicenotify.ui.dialog.main.IgnoreRepeatsDialog
@@ -95,8 +94,6 @@ fun MainScreen(
 	val settingsCombo by vm.configuringSettingsComboState.collectAsState()
 	val phoneStatePermissionState = if (isPreview) null
 		else rememberPermissionState(Manifest.permission.READ_PHONE_STATE)
-	val calendarPermissionState = if (isPreview) null
-		else rememberPermissionState(Manifest.permission.READ_CALENDAR)
 	var statusTitle by remember { mutableStateOf("") }
 	var statusSummary by remember { mutableStateOf("") }
 	val statusIntent = if (isPreview) Intent() else remember { PermissionHelper.notificationListenerSettingsIntent }
@@ -162,8 +159,6 @@ fun MainScreen(
 		mutableStateOf(disableAutostartMsg == false && !isRunning &&
 			autoStartHelper.isAutoStartPermissionAvailable(context))
 	}
-	var showCalendarEventTag by remember { mutableStateOf(false) }
-	var showCalendarRationale by remember { mutableStateOf(false) }
 	var showReadPhoneStateRationale by remember { mutableStateOf(false) }
 	var showPostNotificationRationale by remember { mutableStateOf(false) }
 	val lifeCycleOwner = LocalLifecycleOwner.current
@@ -340,21 +335,6 @@ fun MainScreen(
 		)
 		if (settings.isGlobal) {
 			PreferenceRowLink(
-				titleRes = R.string.calendar_event_tag,
-				summary = settingsCombo.calendarIgnoreTag
-					?: stringResource(R.string.calendar_event_tag_summary_disabled),
-				onClick = {
-					if (calendarPermissionState!!.requestPermission {
-							showCalendarRationale = true
-						}
-					) {
-						showCalendarEventTag = true
-					}
-				}
-			)
-		}
-		if (settings.isGlobal) {
-			PreferenceRowLink(
 				titleRes = R.string.test,
 				summaryRes = R.string.test_summary,
 				onClick = {
@@ -485,15 +465,6 @@ fun MainScreen(
 				}
 			}
 		)
-	}
-	if (showCalendarEventTag) {
-		CalendarEventDialog(vm) { showCalendarEventTag = false }
-	}
-	if (showCalendarRationale) {
-		RationaleDialog(
-			permissionState = calendarPermissionState!!,
-			rationaleMsgId = R.string.permission_rationale_read_calendar
-		) { showCalendarRationale = false }
 	}
 	if (showReadPhoneStateRationale) {
 		RationaleDialog(
