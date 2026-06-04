@@ -126,7 +126,9 @@ abstract class AppDatabase : RoomDatabase() {
 		val settingsDaoFlow = dbFlow.mapLatest { it.settingsDao }
 		val globalSettingsFlow = settingsDaoFlow.flatMapLatest { it.getGlobalSettings().filterNotNull() }
 
-		private fun buildDB() = Room.databaseBuilder(appContext, AppDatabase::class.java, DB_NAME).build()
+		private fun buildDB() = Room.databaseBuilder(appContext, AppDatabase::class.java, DB_NAME)
+			.fallbackToDestructiveMigrationOnDowngrade(dropAllTables = true)
+			.build()
 
 		fun openDB() { _db.value = buildDB() }
 
